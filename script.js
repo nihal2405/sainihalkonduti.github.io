@@ -3,11 +3,11 @@ const experiences = [
     date: "Sep 2025 — Present", place: "Irvine, CA", role: "Software Engineer (AI)", company: "Infoswift Corp.",
     summary: "Built clinical document automation and a secure insurance quote portal.",
     bullets: [
-      "Separated checkbox detection from document extraction to free GPU memory before vLLM loaded. Passed detection results through a JSON checkpoint and added a CPU fallback.",
       "Built a Python and Gemini pipeline to extract clinical fields, repair malformed JSON, and validate reference ranges, cutting average manual review from 10 to 6 minutes per document.",
       "Developed a multi-tenant FastAPI service on Azure with HMAC-signed JWTs and storage scoped to each organization.",
       "Built a React and Express quote portal for 100+ insurance agents, cutting status inquiries by 80%. Scoped quote access to each agent and capped requests at 300 per minute per user, with an IP fallback.",
-      "Secured sign-in with Microsoft Entra External ID, MSAL-Node, server-side OAuth callbacks, and HttpOnly cookies. Linked Cosmos DB onboarding approvals to immutable user IDs and tested concurrent provisioning."
+      "Secured sign-in with Microsoft Entra External ID, MSAL-Node, server-side OAuth callbacks, and HttpOnly cookies. Linked Cosmos DB onboarding approvals to immutable user IDs and tested concurrent provisioning.",
+      "Improved reliability and observability of Gemini document extraction with bounded retries, exponential backoff, configurable request timeouts, and latency tracking for PDF uploads and model inference."
     ],
     metric: "80%", metricLabel: "fewer status inquiries"
   },
@@ -15,10 +15,10 @@ const experiences = [
     date: "Jan 2026 — May 2026", place: "Bloomington, IN", role: "Research Assistant", company: "Indiana University Bloomington",
     summary: "Fine-tuned and deployed a language model for obstetric triage.",
     bullets: [
-      "Fine-tuned Llama 3 8B with LoRA on 788 records using a stratified 85/15 split. Selected checkpoints by validation loss and achieved 93.5% F1 for high-acuity detection.",
+      "Fine-tuned MediPhi-Instruct with QLoRA on 788 obstetric triage records. Selected the checkpoint with the lowest validation loss and achieved 93.43% F1 for high-acuity detection on a held-out test set.",
       "Deployed 4-bit quantized inference on HPC clusters to keep patient inputs on-cluster and retrieved clinical guidelines to inform predictions."
     ],
-    metric: "93.5%", metricLabel: "F1 for high-acuity detection"
+    metric: "93.43%", metricLabel: "F1 for high-acuity detection"
   },
   {
     date: "Jun 2025 — Aug 2025", place: "Glenview, IL", role: "AI Engineer", company: "Zion Cloud Solutions (ZionAI)",
